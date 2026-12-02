@@ -40,6 +40,7 @@
 extern pFunction JumpToApplication;
 extern uint32_t JumpAddress;
 
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -103,7 +104,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
-  HAL_UART_Transmit(&huart1, (uint8_t *)"Inside Bootloader!!\r\n", 21, 100);
+  Serial_PutString((uint8_t *)"\r\nAT-01 bootloader UART1 v1\r\n");
 
 //  Set_Magic_Number();
   if (Magic_Number())
@@ -121,8 +122,6 @@ Upgrade_program:
   {
      JumpToApp();// if not jumped, then go to while and wait pressing '9'
   }
-  
-  
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   Serial_PutString((uint8_t *)"\r\n No user Program, Enter 9 to upgrade\r\n");
