@@ -299,7 +299,7 @@ COM_StatusTypeDef Ymodem_Receive ( uint32_t *p_size )
 
   /* Initialize flashdestination variable */
   flashdestination = APPLICATION_ADDRESS;
-
+  uint32_t first_4byte = 0;
   while ((session_done == 0) && (result == COM_OK))
   {
     packets_received = 0;
@@ -374,6 +374,10 @@ COM_StatusTypeDef Ymodem_Receive ( uint32_t *p_size )
                   /* File header packet is empty, end session */
                   else
                   {
+                 	// When the upgrade process was successful,
+                	// write stored 32 bit word instead of 0xFFFFFFFF
+                	// This word is used in if condition to jump to application or not.
+                    FLASH_If_Write(APPLICATION_ADDRESS, &first_4byte, 1);
                     Serial_PutByte(ACK);
                     file_done = 1;
                     session_done = 1;
@@ -384,6 +388,14 @@ COM_StatusTypeDef Ymodem_Receive ( uint32_t *p_size )
                 {
                   ramsource = (uint32_t) & aPacketData[PACKET_DATA_INDEX];
 
+                  if (packets_received == 1)  // if first package
+                  {
+                	  // Save first 32 bit word (4 bytes) in first_4byte,
+                	  // and write 0xFFFFFFFF instead it.
+                	  uint32_t *p = (uint32_t *)&aPacketData[4];
+                	  first_4byte = *p;
+                	  *p    = 0xFFFFFFFFUL;
+                  }
                   /* Write received data in Flash */
                   if (FLASH_If_Write(flashdestination, (uint32_t*) ramsource, packet_length/4) == FLASHIF_OK)                   
                   {
