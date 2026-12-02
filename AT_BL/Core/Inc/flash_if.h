@@ -45,9 +45,9 @@ enum
    Note: this area is reserved for the IAP code                  */
 #define FLASH_PAGE_STEP         FLASH_PAGE_SIZE           /* Size of page : 2 Kbytes */
 
-//#define FOR_AT_BL_APP
+//#define FOR_AT_BL_DEBUG
 
-#ifdef FOR_AT_BL_APP
+#ifdef FOR_AT_BL_DEBUG
 #define APPLICATION_ADDRESS     (uint32_t)0x08006000      /* Start user code address: ADDR_FLASH_PAGE_10  24kb for debug */
 #else  // for AT-01 and B-03 release build
 // For AT-01 Release or B-03 Release builds , offset is 10kb -- 0x2800
